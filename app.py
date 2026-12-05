@@ -18,7 +18,7 @@ free electricity by 2035. Then, in January 2026,
 the U.S. officially left the Paris Agreement. So, has America 
 kept its promises? To find out, I looked at where the country's 
 electricity actually comes from, using data from Our World in Data covering 2000 to 2024 
-(2023 when comparing countries, the most recent year with complete data).
+(2024 when comparing countries, the most recent year with complete data).
 """)
 #chart 1
 st.header("Where does America's electricity come from?")
@@ -41,7 +41,7 @@ esource = esource.melt(id_vars="year",
 esource["source"] = esource["source"].map(sources)
 highlight = alt.selection_point(fields=["source"], bind="legend")
 
-Achart = alt.Chart(esource, title=f"Where {country}'s electricity origin by source").mark_line(point=True, strokeWidth=3).encode(
+Achart = alt.Chart(esource, title=f"Where {country}'s electricity comes from").mark_line(point=True, strokeWidth=3).encode(
     x=alt.X("year:Q", title="Year", axis=alt.Axis(format="d")),
     y=alt.Y("share:Q", title="Share of Electricity (%)"),
     color=alt.Color("source:N", title="Energy source (click to highlight)",
