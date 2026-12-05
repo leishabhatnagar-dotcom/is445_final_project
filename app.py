@@ -5,7 +5,7 @@ url = "https://nyc3.digitaloceanspaces.com/owid-public/data/energy/owid-energy-d
 df = pd.read_csv(url)
 
 
-
+#chart 1
 st.header("Where does America's electricity come from?")
 countries = sorted(df["country"].unique())
 country = st.selectbox("Pick a country", countries, index=countries.index("United States"))
@@ -39,3 +39,36 @@ Achart = alt.Chart(esource, title=f"Where {country}'s electricity origin by sour
              alt.Tooltip("share:Q", title="Share (%)", format=".1f")],
 ).add_params(highlight)
 st.altair_chart(Achart, use_container_width=True)
+
+#chart 2
+st.header("How close is the United States to its 2035 goal?")
+usa = df[df["country"] == "United States"][["year", "low_carbon_share_elec"]].dropna()
+usa = usa.sort_values("year")
+usa["type"] = "Actual"
+
+last = usa.iloc[-1]
+goal = pd.DataFrame({
+    "year": [last["year"], 2035],
+    "low_carbon_share_elec": [last["low_carbon_share_elec"], 100],
+    "type": ["Needed to reach the 2035 goal", "Needed to reach the 2035 goal"],
+})
+
+goal_data = pd.concat([usa, goal])
+
+Bchart = alt.Chart(goal_data, title="U.S. electricity from low-carbon sources vs. the 2035 goal").mark_line(
+    point=True, strokeWidth=3).encode(
+    x=alt.X("year:Q", title="Year", axis=alt.Axis(format="d")),
+    y=alt.Y("low_carbon_share_elec:Q", title="Low-carbon share of electricity (%)",
+            scale=alt.Scale(domain=[0, 100])),
+    color=alt.Color("type:N", title=None,
+        scale=alt.Scale(domain=["Actual", "Needed to reach the 2035 goal"],
+                        range=["#eb1d0a", "#0dd60a"])),
+    strokeDash=alt.StrokeDash("type:N", title=None,
+        scale=alt.Scale(domain=["Actual", "Needed to reach the 2035 goal"],
+                        range=[[1, 0], [6, 4]])),
+    tooltip=[alt.Tooltip("year:Q", title="Year"),
+             alt.Tooltip("low_carbon_share_elec:Q", title="Low-carbon share (%)", format=".1f")],
+).properties(height=500)
+
+st.altair_chart(Bchart, use_container_width=True)
+
