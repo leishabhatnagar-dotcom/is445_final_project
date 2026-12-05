@@ -140,7 +140,7 @@ st.header("Data Sources")
 st.markdown("""
 * Our World in Data. Energy Dataset (CC BY 4.0). [Original Dataset](https://github.com/owid/energy-data)
   * Compiled from the Energy Institute *Statistical Review of World Energy*, the U.S. Energy Information Administration (EIA), and Ember.
-* Data coverage: 2000 to 2024 (2023 for the country comparison chart).
+* Data coverage: 2000 to 2024 (2024 for the country comparison chart).
 * All visualizations were created by Leisha Bhatnagar using Python, Pandas, and Altair. [Code](https://github.com/leishabhatnagar-dotcom/is445_final_project)
 
 **Background Sources**
