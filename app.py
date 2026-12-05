@@ -63,12 +63,33 @@ Bchart = alt.Chart(goal_data, title="U.S. electricity from low-carbon sources vs
     color=alt.Color("type:N", title=None,
         scale=alt.Scale(domain=["Actual", "Needed to reach the 2035 goal"],
                         range=["#eb1d0a", "#0dd60a"])),
-    strokeDash=alt.StrokeDash("type:N", title=None,
-        scale=alt.Scale(domain=["Actual", "Needed to reach the 2035 goal"],
-                        range=[[1, 0], [6, 4]])),
     tooltip=[alt.Tooltip("year:Q", title="Year"),
              alt.Tooltip("low_carbon_share_elec:Q", title="Low-carbon share (%)", format=".1f")],
 ).properties(height=500)
 
 st.altair_chart(Bchart, use_container_width=True)
 
+
+#chart 3
+paris = ["United States", "United Kingdom", "Australia", "India", "China", "Mexico", "Canada",
+         "Germany", "France", "Sweden",  "Brazil", "Japan" "South Korea",]
+compare = df[df["country"].isin(paris)][["country", "year", "low_carbon_share_elec"]].dropna()
+
+recent = compare.groupby("country")["year"].max().min()
+compare = compare[compare["year"] == recent]
+
+compare["group"] = (compare["country"] == "United States").map(
+    {True: "United States", False: "Other countries"})
+
+Cchart = alt.Chart(compare, title=f"Share of electricity from low-carbon sources, {int(latest)}").mark_bar().encode(
+    x=alt.X("low_carbon_share_elec:Q", title="Low-carbon share of electricity (%)",
+            scale=alt.Scale(domain=[0, 100])),
+    y=alt.Y("country:N", title="Country", sort="-x"),
+    color=alt.Color("group:N", title=None,
+        scale=alt.Scale(domain=["United States", "Other countries"],
+                        range=["#068d2a", "#d4d6d3"])),
+    tooltip=[alt.Tooltip("country:N", title="Country"),
+             alt.Tooltip("low_carbon_share_elec:Q", title="Low-carbon share (%)", format=".1f")],
+).properties(height=450)
+
+st.altair_chart(Cchart, use_container_width=True)
