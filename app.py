@@ -81,7 +81,7 @@ compare = compare[compare["year"] == recent]
 compare["group"] = (compare["country"] == "United States").map(
     {True: "United States", False: "Other countries"})
 
-Cchart = alt.Chart(compare, title=f"Share of electricity from low-carbon sources, {int(latest)}").mark_bar().encode(
+Cchart = alt.Chart(compare, title=f"Share of electricity from low-carbon sources, {int(recent)}").mark_bar().encode(
     x=alt.X("low_carbon_share_elec:Q", title="Low-carbon share of electricity (%)",
             scale=alt.Scale(domain=[0, 100])),
     y=alt.Y("country:N", title="Country", sort="-x"),
