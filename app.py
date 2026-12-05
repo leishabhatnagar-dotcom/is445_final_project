@@ -23,9 +23,10 @@ esource = df[df["country"] == country][["year"] + list(sources)]
 esource = esource.melt(id_vars="year",
                              var_name="source",
                              value_name="share").dropna()
+esource["source"] = esource["source"].map(sources)
 highlight = alt.selection_point(fields=["source"], bind="legend")
 
-lines = alt.Chart(esource).mark_line(point=True, strokeWidth=3).encode(
+Achart = alt.Chart(esource, title=f"Where {country}'s electricity origin by source").mark_line(point=True, strokeWidth=3).encode(
     x=alt.X("year:Q", title="Year", axis=alt.Axis(format="d")),
     y=alt.Y("share:Q", title="Share of Electricity (%)"),
     color=alt.Color("source:N", title="Energy source (click to highlight)",
@@ -37,4 +38,4 @@ lines = alt.Chart(esource).mark_line(point=True, strokeWidth=3).encode(
              alt.Tooltip("year:Q", title="Year"),
              alt.Tooltip("share:Q", title="Share (%)", format=".1f")],
 ).add_params(highlight)
-st.altair_chart(chart, use_container_width=True)
+st.altair_chart(Achart, use_container_width=True)
